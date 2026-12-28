@@ -1,0 +1,19 @@
+# A step of half a block beside a whole one, under a ceiling two blocks above the whole one, over a cave.
+# Going down onto the half and grazing the whole one in the same tick, the feet go 0.3 into it. The half holds them there, nothing
+# pushes the player out, he walks on inside the whole one, and falls through it into the cave. Nobody jumps.
+world mobs no
+at 5 fill -4 85 -4 24 100 14 1
+at 5 fill -4 101 -4 24 103 14 0
+at 5 fill -4 104 -4 24 104 14 1
+at 5 fill 0 101 0 9 101 5 1
+at 5 fill 10 101 0 20 101 5 44
+at 5 fill 10 101 6 20 101 12 1
+at 5 fill 10 90 6 20 100 12 0
+at 5 look -20 0
+at 6 time 6000
+at 10 key forward down
+repeat n 40
+at 20+70*n place 9.5 102 2.0+0.05*n
+at 20+70*n health 20
+done
+at 2830 end

@@ -1,0 +1,25 @@
+# A night in a bed, a bed in the day, a bed from three blocks away.
+world mobs no
+at 5 fill -4 95 -4 30 100 12 1
+at 5 fill -4 101 -4 30 112 12 0
+at 5 place 0.5 101 4.5
+at 5 look -90 0
+at 6 time 6000
+at 7 block 5 101 4 26 3
+at 7 block 6 101 4 26 11
+at 10 time 14000
+at 20 place 4.2 101 4.5
+at 20 look -90 50
+at 30 mouse right down
+at 31 mouse right up
+at 200 health 20
+# in the day, and from too far away at night
+at 220 time 6000
+at 230 mouse right down
+at 231 mouse right up
+at 260 time 14000
+at 265 place 2.2 101 4.5
+at 265 look -90 28
+at 270 mouse right down
+at 271 mouse right up
+at 400 end

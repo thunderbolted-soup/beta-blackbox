@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "blackbox.mod.mixin",
+  "plugin": "blackbox.mod.HalitePlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["HaliteMeshMixin", "HaliteSectionMixin", "HaliteSliceMixin", "HaliteTaskMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

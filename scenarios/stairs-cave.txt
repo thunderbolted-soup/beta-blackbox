@@ -1,0 +1,60 @@
+# A cave of steps and whole blocks under a ceiling two above the highest: blocks and stairs in no order, nothing under the whole ones.
+# Found by trying out rooms; in most of the forty starts the player sinks 0.3 into a block and falls through it. Nobody jumps, and
+# no step down is higher than a block., like ledge-thin.txt.
+world mobs no
+at 5 fill -3 90 -3 8 104 8 1
+at 5 fill 0 101 0 5 103 5 0
+at 5 fill 0 91 0 5 99 5 0
+at 5 block 0 101 0 1
+at 5 block 0 100 0 0
+at 5 block 1 101 0 1
+at 5 block 1 100 0 0
+at 5 block 2 101 0 1
+at 5 block 2 100 0 0
+at 5 block 3 101 0 1
+at 5 block 3 100 0 0
+at 5 block 4 101 0 1
+at 5 block 4 100 0 0
+at 5 block 5 101 0 53 2
+at 5 block 0 101 1 1
+at 5 block 0 100 1 0
+at 5 block 1 101 1 53 2
+at 5 block 3 101 1 53 2
+at 5 block 4 101 1 53 2
+at 5 block 1 101 2 53 2
+at 5 block 3 101 2 1
+at 5 block 3 100 2 0
+at 5 block 5 101 2 1
+at 5 block 5 100 2 0
+at 5 block 1 101 3 53 2
+at 5 block 2 101 3 53 2
+at 5 block 4 101 3 1
+at 5 block 4 100 3 0
+at 5 block 5 101 3 53 2
+at 5 block 0 101 4 1
+at 5 block 0 100 4 0
+at 5 block 2 101 4 1
+at 5 block 2 100 4 0
+at 5 block 3 101 4 53 2
+at 5 block 4 101 4 53 2
+at 5 block 5 101 4 1
+at 5 block 5 100 4 0
+at 5 block 0 101 5 1
+at 5 block 0 100 5 0
+at 5 block 1 101 5 1
+at 5 block 1 100 5 0
+at 5 block 2 101 5 1
+at 5 block 2 100 5 0
+at 5 block 3 101 5 53 2
+at 5 block 4 101 5 1
+at 5 block 4 100 5 0
+at 5 block 5 101 5 1
+at 5 block 5 100 5 0
+at 5 look -70 0
+at 6 time 6000
+at 10 key forward down
+repeat n 40
+at 20+60*n place 0.5+0.01*n 102 0.5+0.0125*n
+at 20+60*n health 20
+done
+at 2430 end

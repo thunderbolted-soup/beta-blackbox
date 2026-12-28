@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# bbx из исходников. Записи тестовой игры по умолчанию, другие: BBX_DIR=...
+root="$(cd "$(dirname "$0")/.." && pwd)"
+jdk="$(ls -d "$HOME"/.jdks/corretto-21* 2>/dev/null | tail -1)"
+[ -n "$jdk" ] && export JAVA_HOME="$jdk"   # без него годится ваш JAVA_HOME с JDK 21
+export BBX_DIR="${BBX_DIR:-$(cygpath -m "$root/local/game/blackbox")}"
+export BBX_ROOT="$(cygpath -m "$root")"
+exec "$root/cli/build/install/bbx/bin/bbx" "$@"

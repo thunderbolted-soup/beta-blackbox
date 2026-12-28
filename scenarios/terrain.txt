@@ -1,0 +1,11 @@
+# The same seed, the same land? The player stands still until the water has run out and the sand has come down: bbx diff counts the
+# chunks. Two places, so that there are several kinds of country; at least two hundred chunks in all.
+world mobs no
+at 5 fill -4 110 -4 4 110 4 1
+at 5 fill -4 111 -4 4 114 4 0
+at 5 place 0.5 111 0.5
+at 6 time 6000
+at 1200 fill 596 110 -4 604 110 4 1
+at 1200 fill 596 111 -4 604 114 4 0
+at 1200 place 600.5 111 0.5
+at 2600 end

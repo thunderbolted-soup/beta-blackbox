@@ -1,0 +1,8 @@
+# A night with mobs, for as long as it takes: the plain game twice has to give the same.
+world view 1
+at 5 time 13500
+at 10 health 20
+at 100 spawn Zombie 8 110 8
+at 100 spawn Cow 4 110 8
+at 5000 truth 8
+at 5010 end

@@ -1,0 +1,431 @@
+# Вид	вещь	ответ. Как читать и как проверить: tools/coverage.py
+entity	PaintingEntity	interact.painting, entity.gone
+data	Entity.0	move.fire_start, interact.mount, input.walk, entity_ticks
+entity	FallingBlockEntity	entity.spawn, entity.gone
+entity	FlyingEntity	entity_ticks, ai.path.found
+entity	ItemEntity	entity.spawn, interact.pickup, entity.gone
+entity	LightningEntity	entity.spawn, damage.hit
+entity_status	LivingEntity.2	damage.hit
+entity_status	LivingEntity.3	damage.death
+entity	CreeperEntity	ai.fuse.start, entity.charged
+data	CreeperEntity.16	ai.fuse.start
+data	CreeperEntity.17	entity.charged
+entity	GhastEntity	ai.shoot, ai.target.found
+data	GhastEntity.16	ai.shoot
+entity	GiantEntity	entity_ticks, ai.path.found
+entity	MonsterEntity	entity_ticks, ai.path.found
+entity	PigZombieEntity	entity.angry
+entity	SkeletonEntity	ai.shoot, ai.target.found
+entity	SlimeEntity	entity.split
+data	SlimeEntity.16	entity.split
+entity	SpiderEntity	ai.leap
+entity	ZombieEntity	ai.attack
+entity	MobEntity	entity_ticks, ai.path.found
+entity	ChickenEntity	entity.spawn
+entity	CowEntity	entity.milked
+entity	PigEntity	entity.saddled, entity.converted
+data	PigEntity.16	entity.saddled
+entity	SheepEntity	entity.sheared, entity.color
+data	SheepEntity.16	entity.sheared, entity.color
+entity	SquidEntity	entity_ticks
+entity	WolfEntity	entity.tamed, entity.sits, entity.angry
+data	WolfEntity.16	entity.sits, entity.angry, entity.tamed
+data	WolfEntity.17	нет: имя хозяина, личное; само приручение даёт entity.tamed
+data	WolfEntity.18	entity_ticks
+entity_status	WolfEntity.8	render.particles
+entity_status	WolfEntity.7	entity.tamed
+entity_status	WolfEntity.6	render.particles
+entity	ClientPlayerEntity	player_ticks
+data	PlayerEntity.16	нет: байт заведён, но игра его не меняет
+entity	ServerPlayerEntity	нет: только для игры по сети, серверы не пишутся (ADR-0008)
+entity	ArrowEntity	entity.stuck, entity.gone
+entity	FireballEntity	entity.stuck, entity.gone
+entity	FishingBobberEntity	interact.fish_cast, interact.fish_reel
+entity	EggEntity	entity.stuck, entity.gone
+entity	SnowballEntity	entity.stuck, entity.gone
+entity	TntEntity	entity.spawn, world.explosion
+entity	BoatEntity	move.mount, interact.mount, entity.gone
+entity	MinecartEntity	move.mount, interact.mount, entity.gone
+entity	WaterCreatureEntity	entity_ticks, ai.path.found
+block	BedBlock	interact.bed
+block	ButtonBlock	interact.use_block, block_changes
+block	CactusBlock	block_changes
+block	CakeBlock	interact.cake
+block	CropBlock	block_changes
+block	DetectorRailBlock	block_changes
+block	DispenserBlock	interact.dispense
+block	DoorBlock	interact.use_block, block_changes
+block_entity	ChestBlockEntity	interact.open, interact.slot
+block_entity	DispenserBlockEntity	interact.dispense, interact.slot
+block_entity	FurnaceBlockEntity	interact.slot, world.furnace
+block_entity	JukeboxBlockEntity	interact.jukebox
+block_entity	MobSpawnerBlockEntity	entity.spawn
+block_entity	NoteBlockBlockEntity	interact.note
+block_entity	PistonBlockEntity	world.piston
+block_entity	SignBlockEntity	interact.sign
+block	FarmlandBlock	interact.trampled, world.block
+block	FireBlock	block_changes
+block	FlowingLiquidBlock	block_changes
+block	FurnaceBlock	interact.open, world.furnace
+block	JukeboxBlock	interact.jukebox
+block	LadderBlock	block_changes
+block	LeavesBlock	block_changes
+block	LeverBlock	interact.use_block, block_changes
+block	LogBlock	block_changes
+block	PistonBlock	world.piston
+block	PressurePlateBlock	interact.plate, world.block
+block	PumpkinBlock	block_changes
+block	RailBlock	block_changes
+block	RedstoneTorchBlock	block_changes
+block	RedstoneWireBlock	block_changes
+block	RepeaterBlock	block_changes
+block	SaplingBlock	block_changes
+block	SlabBlock	block_changes
+block	StairsBlock	block_changes
+block	StillLiquidBlock	block_changes
+block	SugarCaneBlock	block_changes
+block	TntBlock	entity.spawn, world.explosion
+block	TorchBlock	block_changes
+block	TrapdoorBlock	interact.use_block, block_changes
+listener	blockUpdate	block_changes
+listener	setBlocksDirty	block_changes
+listener	playSound	sound.play
+listener	addParticle	render.particles
+listener	notifyEntityAdded	entity.spawn
+listener	notifyEntityRemoved	entity.gone
+listener	notifyAmbientDarknessChanged	sky_ticks
+listener	playStreaming	sound.record
+listener	updateBlockEntity	block_contents
+listener	worldEvent	world.event
+world_event	1000	world.event
+world_event	1001	world.event
+world_event	1002	world.event
+world_event	1003	world.event
+world_event	1004	world.event
+world_event	1005	world.event
+world_event	2000	world.event
+world_event	2001	world.event
+stat	START_GAME	stat.up
+stat	CREATE_WORLD	stat.up
+stat	LOAD_WORLD	stat.up
+stat	JOIN_MULTIPLAYER	нет: только для игры по сети, серверы не пишутся (ADR-0008)
+stat	LEAVE_GAME	stat.up
+stat	PLAY_ONE_MINUTE	stat.up
+stat	WALK_ONE_CM	stat.up, stat.step
+stat	SWIM_ONE_CM	stat.up, stat.step
+stat	FALL_ONE_CM	stat.up, stat.step
+stat	CLIMB_ONE_CM	stat.up, stat.step
+stat	FLY_ONE_CM	stat.up, stat.step
+stat	DIVE_ONE_CM	stat.up, stat.step
+stat	MINECART_ONE_CM	stat.up, stat.step
+stat	BOAT_ONE_CM	stat.up, stat.step
+stat	PIG_ONE_CM	stat.up, stat.step
+stat	JUMP	stat.up
+stat	DROP	stat.up
+stat	DAMAGE_DEALT	stat.up
+stat	DAMAGE_TAKEN	stat.up
+stat	DEATHS	stat.up
+stat	MOB_KILLS	stat.up
+stat	PLAYER_KILLS	stat.up
+stat	FISH_CAUGHT	stat.up
+stat	MINE_BLOCK	stat.up
+stat	CRAFTED	stat.up
+stat	USED	stat.up
+stat	BROKEN	stat.up
+stat	getStatById	stat.up
+achievement	OPEN_INVENTORY	stat.achievement.get, stat.achievement.blocked
+achievement	MINE_WOOD	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_WORKBENCH	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_PICKAXE	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_FURNACE	stat.achievement.get, stat.achievement.blocked
+achievement	ACQUIRE_IRON	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_HOE	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_BREAD	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_CAKE	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_STONE_PICKAXE	stat.achievement.get, stat.achievement.blocked
+achievement	COOK_FISH	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_RAIL	stat.achievement.get, stat.achievement.blocked
+achievement	CRAFT_SWORD	stat.achievement.get, stat.achievement.blocked
+achievement	KILL_ENEMY	stat.achievement.get, stat.achievement.blocked
+achievement	KILL_COW	stat.achievement.get, stat.achievement.blocked
+achievement	FLY_PIG	stat.achievement.get, stat.achievement.blocked
+screen	AchievementsScreen	ui.open, ui.close
+screen	ChatScreen	ui.open, ui.close
+screen	ConfirmScreen	ui.open, ui.close
+screen	ConnectScreen	ui.open
+screen	DeathScreen	ui.open, ui.close
+screen	DisconnectedScreen	ui.open, ui.close
+screen	DownloadingTerrainScreen	ui.open, ui.close
+screen	FatalErrorScreen	ui.open, ui.close
+screen	GameMenuScreen	ui.open, ui.close
+screen	CraftingScreen	ui.open, ui.close
+screen	DispenserScreen	ui.open, ui.close
+screen	DoubleChestScreen	ui.open, ui.close
+screen	FurnaceScreen	ui.open, ui.close
+screen	HandledScreen	ui.open, ui.close
+screen	InventoryScreen	ui.open, ui.close
+screen	SignEditScreen	ui.open, ui.close
+screen	MultiplayerScreen	ui.open, ui.close
+screen	KeybindsScreen	ui.open, ui.close
+screen	OptionsScreen	ui.open, ui.close
+screen	VideoOptionsScreen	ui.open, ui.close
+screen	OutOfMemoryScreen	ui.open, ui.close
+screen	PackScreen	ui.open, ui.close
+screen	SleepingChatScreen	ui.open, ui.close
+screen	StatsScreen	ui.open, ui.close
+screen	TitleScreen	ui.open, ui.close
+screen	CreateWorldScreen	ui.open, ui.close
+screen	EditWorldScreen	ui.open, ui.close
+screen	SelectWorldScreen	ui.open, ui.close
+screen	WorldSaveConflictScreen	ui.open, ui.close
+option	MUSIC	ui.option
+option	SOUND	ui.option
+option	INVERT_MOUSE	ui.option
+option	SENSITIVITY	ui.option
+option	RENDER_DISTANCE	ui.option
+option	VIEW_BOBBING	ui.option
+option	ANAGLYPH	ui.option
+option	ADVANCED_OPENGL	ui.option
+option	FRAMERATE_LIMIT	ui.option
+option	DIFFICULTY	ui.option
+option	GRAPHICS	ui.option
+option	AMBIENT_OCCLUSION	ui.option
+option	GUI_SCALE	ui.option
+setting	musicVolume	ui.option, passport
+setting	soundVolume	ui.option, passport
+setting	mouseSensitivity	ui.option, passport
+setting	invertYMouse	ui.option, passport
+setting	viewDistance	ui.option, passport
+setting	bobView	ui.option, passport
+setting	anaglyph3d	ui.option, passport
+setting	advancedOpengl	ui.option, passport
+setting	fpsLimit	ui.option, passport
+setting	fancyGraphics	ui.option, passport
+setting	ao	ui.option, passport
+setting	skin	render.texture_pack, passport
+setting	difficulty	ui.option, passport
+setting	hideHud	render.view
+setting	thirdPerson	render.view
+setting	debugHud	render.view
+setting	lastServer	нет: адрес сервера, личное
+setting	discreteScroll	нет: в игре нет ни кнопки, ни клавиши, которая это меняет
+setting	cinematicMode	render.view
+setting	debugCamera	нет: в игре нет ни кнопки, ни клавиши, которая это меняет
+setting	totalDiscreteScroll	нет: в игре нет ни кнопки, ни клавиши, которая это меняет
+setting	field_1449	нет: в игре нет ни кнопки, ни клавиши, которая это меняет
+setting	guiScale	ui.option, passport
+key	key.forward	input.key
+key	key.left	input.key
+key	key.back	input.key
+key	key.right	input.key
+key	key.jump	input.key
+key	key.inventory	input.key
+key	key.drop	input.key
+key	key.chat	input.key
+key	key.fog	input.key
+key	key.sneak	input.key
+key	fixed.1	input.key, ui.open
+key	fixed.59	input.key, render.view
+key	fixed.61	input.key, render.view
+key	fixed.63	input.key, render.view
+key	fixed.66	input.key, render.view
+key	fixed.87	input.key, render.fullscreen
+world	World.updateSpawnPosition	world.open, field.change
+world	World.saveWorldData	нет: метод в игре пустой
+world	World.addPlayer	world.open
+world	World.saveWithLoadingDisplay	world.save
+world	World.attemptSaving	world.save
+world	World.setBlockWithoutNotifyingNeighbors	block_changes
+world	World.setBlockMeta	block_changes
+world	World.setBlockMetaWithoutNotifyingNeighbors	block_changes
+world	World.setBlock	block_changes
+world	World.blockUpdateEvent	block_changes
+world	World.setBlocksDirty	block_changes
+world	World.setBlockDirty	block_changes
+world	World.notifyNeighbors	block_changes
+world	World.updateLight	light_rows
+world	World.setLight	light_rows
+world	World.playSound	sound.play
+world	World.playStreaming	sound.record
+world	World.addParticle	render.particles
+world	World.spawnGlobalEntity	entity.spawn
+world	World.spawnEntity	entity.spawn
+world	World.remove	entity.gone
+world	World.serverRemove	нет: только для игры по сети, серверы не пишутся (ADR-0008)
+world	World.addEventListener	нет: подписка на события, сам мир не меняет
+world	World.removeEventListener	нет: подписка на события, сам мир не меняет
+world	World.scheduleBlockUpdate	world.schedule, world.queue_full
+world	World.tickEntities	system.tick_time
+world	World.processBlockUpdates	block_contents
+world	World.updateEntity	entity_ticks, player_ticks
+world	World.updateMovementInFluid	move.water_start, entity_ticks
+world	World.createExplosion	world.explosion
+world	World.extinguishFire	interact.hit_block, world.event
+world	World.setBlockEntity	block_contents
+world	World.removeBlockEntity	block_contents
+world	World.savingProgress	world.save
+world	World.doLightingUpdates	light_rows
+world	World.queueLightUpdate	light_rows
+world	World.updateSkyBrightness	sky_ticks
+world	World.allowSpawning	entity.count, ui.option
+world	World.tick	system.tick_time
+world	World.processScheduledTicks	world.scheduled_tick, world.queue_full, world.queue_done
+world	World.displayTick	system.tick_time
+world	World.updateBlockEntity	block_contents
+world	World.addEntities	entity.spawn
+world	World.unloadEntities	entity.gone
+world	World.tickChunks	нет: досчитывает очередь генератора, а она в игре всегда пуста
+world	World.handleChunkDataUpdate	нет: только для игры по сети, серверы не пишутся (ADR-0008)
+world	World.disconnect	нет: только для игры по сети, серверы не пишутся (ADR-0008)
+world	World.checkSessionLock	нет: проверка, что мир не открыт второй игрой; отказ виден как ui.open
+world	World.setTime	world.open, field.change
+world	World.synchronizeTimeAndUpdates	нет: только для игры по сети, серверы не пишутся (ADR-0008)
+world	World.setSpawnPos	world.open, field.change
+world	World.loadChunksNearEntity	world.chunk
+world	World.broadcastEntityEvent	damage.hit, entity.tamed
+world	World.updateEntityLists	entity.gone
+world	World.playNoteBlockActionAt	interact.note
+world	World.updateSleepingPlayers	interact.bed, interact.wake
+world	World.setRainGradient	нет: плавность дождя для картинки; сам дождь даёт field.change
+world	World.setState	interact.map
+world	World.worldEvent	world.event
+world	WorldProperties.setSpawnX	world.open, field.change
+world	WorldProperties.setSpawnY	world.open, field.change
+world	WorldProperties.setSpawnZ	world.open, field.change
+world	WorldProperties.setTime	world.open, field.change
+world	WorldProperties.setSizeOnDisk	field.change
+world	WorldProperties.setPlayerNbt	нет: снимок игрока для файла мира, сам игрок пишется каждый тик
+world	WorldProperties.setSpawn	world.open, field.change
+world	WorldProperties.setName	нет: имя мира вводит человек, там может быть личное
+world	WorldProperties.setVersion	field.change
+world	WorldProperties.setLastPlayed	field.change
+world	WorldProperties.setThundering	field.change
+world	WorldProperties.setThunderTime	field.change
+world	WorldProperties.setRaining	field.change
+world	WorldProperties.setRainTime	field.change
+action	setWorld	world.open
+action	attackBlock	interact.hit_block, interact.break_start
+action	breakBlock	interact.break_done
+action	processBlockBreakingAction	interact.break_start, interact.break_stop
+action	update	нет: полоска ломания на экране; начало и конец дают interact.break_*
+action	interactItem	interact.use_item
+action	preparePlayer	world.open, move.teleport
+action	tick	нет: полоска ломания на экране; начало и конец дают interact.break_*
+action	preparePlayerRespawn	world.open, move.teleport
+action	interactBlock	interact.use_block
+action	createPlayer	world.open, move.teleport
+action	interactEntity	interact.use_entity
+action	attackEntity	interact.attack
+action	clickSlot	interact.click
+action	onScreenRemoved	interact.close
+catalog	input: Клавиша нажата и отпущена, любая, с кодом и временем до миллисекунды	input.key
+catalog	input: Кнопки и колесо мыши	input.mouse, input.wheel
+catalog	input: Во что превратилось нажатие: шаг, прыжок, удар, открыт инвентарь	input.walk, input.click, move.jump, ui.open
+catalog	input: Поворот мыши за кадр	input.turn
+catalog	input: Нажатие, которое игра отбросила, и почему	input.dropped
+catalog	move: Позиция, скорость, взгляд, на земле, высота падения, здоровье, воздух,	player_ticks
+catalog	move: Приземление, прыжок, вход в воду и лаву, лестница, лодка, вагонетка	move.land, move.jump, move.water_start, move.lava_start, move.ladder_start, move.mount
+catalog	move: Сел и слез: на кого или во что, почему	move.mount, move.dismount
+catalog	move: Портал: вошёл, сколько накопилось, перенёс, вышел	move.portal_start, move.portal_end, move.teleport
+catalog	move: Загорелся, потух, начал задыхаться и тонуть	move.fire_start, move.fire_end, move.in_wall_start, move.air_start, move.air_end
+catalog	move: Вытолкнут из блока: куда и каким блоком	move.shoved
+catalog	move: Что вокруг, при изменении: биом, освещённость, блок под ногами и на ур	move.around
+catalog	move: Скачок больше допустимого, позиция задана не движением	move.unexplained, move.teleport, move.too_fast
+catalog	move: Запрошенный и фактический сдвиг, чем ограничен	move.step
+catalog	move: Все коробки столкновений и от какого блока каждая	move.boxes
+catalog	move: Каждый шаг расчёта столкновения	move.step, move.boxes
+catalog	cause: Прямой вызов, отложенное действие, нажатие	нет: это связи, а не события; они записаны у каждого события
+catalog	cause: Кто последним записал важное поле: высоту падения, скорость, цель моба	нет: это связи вида state; они записаны у каждого события
+catalog	cause: Каждая запись в отслеживаемое поле, а не только последняя	нет: внутри тика видна только последняя запись, связь state; по тикам её даёт field.change
+catalog	damage: Урон любой сущности: причина, кто, сколько запрошено, броня, здоровье	damage.hit
+catalog	damage: Лечение, смерть, что выпало	damage.heal, damage.death, entity.spawn
+catalog	damage: Урон отклонён и почему	damage.rejected
+catalog	damage: Стек вызовов и моды в нём	damage.hit
+catalog	entity: Появилась и исчезла: кто, где, почему	entity.spawn, entity.gone
+catalog	entity: Цель найдена, сменилась, потеряна	ai.target.found, ai.target.changed, ai.target.lost
+catalog	entity: Удар, выстрел, взрыв крипера начался и отменён	ai.attack, ai.shoot, ai.fuse.start, ai.fuse.stop
+catalog	entity: Путь построен: откуда, куда, все узлы, сколько занял	ai.path.found, ai.path.partial
+catalog	entity: Путь не найден, брошен, пройден узел	ai.path.none, ai.path.dropped, ai.path.node
+catalog	entity: Позиция, скорость, здоровье каждой сущности: каждый тик, только измене	entity_ticks
+catalog	entity: Видит ли моб цель и что мешает	ai.sight
+catalog	entity: Состояние моба сменилось: волк приручён, сел, разозлился; овца остриже	entity.tamed, entity.sits, entity.angry, entity.sheared, entity.color, entity.saddled, entity.charged, entity.split
+catalog	entity: Превращение: свинья от молнии. Курица снесла яйцо, корова подоена	entity.converted, entity.milked, entity.spawn
+catalog	entity: Снаряд: кто выпустил, куда попал, застрял, исчез	entity.spawn, entity.stuck, entity.gone
+catalog	entity: Моб исчез сам: далеко от игрока, сколько ждал	entity.gone
+catalog	entity: Предмет на земле, падающий блок, горящий ТНТ: откуда взялся, чем кончи	entity.spawn, entity.gone
+catalog	entity: Сколько мобов каждого вида и какой лимит, раз в секунду	entity.count
+catalog	entity: Почему моб не появился: свет, место, лимит, расстояние	entity.no_spawn
+catalog	entity: Все проверенные узлы при поиске пути	ai.path.visited
+catalog	interact: Игрок с блоком и сущностью: чем, куда, результат	interact.use_block, interact.use_item, interact.use_entity, interact.hit_block, interact.attack
+catalog	interact: Ломание: начато, прервано, закончено, чем	interact.break_start, interact.break_stop, interact.break_done
+catalog	interact: Инвентарь, крафт, печь, сундук: что откуда куда	interact.slot, interact.move, interact.click
+catalog	interact: Содержимое сундука, печи, раздатчика при открытии и закрытии	interact.open, interact.close
+catalog	interact: Предмет подобран, выброшен, сломался	interact.pickup, interact.drop, interact.tool_broke
+catalog	interact: Весь инвентарь, броня и предмет на курсоре: в начале записи, дальше ка	interact.inventory, interact.slot
+catalog	interact: Выбранная ячейка, прочность предмета в руке	interact.select, interact.slot
+catalog	interact: Рыбалка: заброс, поклёвка, улов, срыв	interact.fish_cast, interact.fish_bite, interact.fish_reel, interact.fish_missed
+catalog	interact: Табличка, проигрыватель, нотный блок, раздатчик, карта, картина, торт,	interact.sign, interact.jukebox, interact.note, interact.dispense, interact.map, interact.painting, interact.cake, interact.bucket
+catalog	interact: Точка возрождения задана, потеряна, использована	interact.spawn_point
+catalog	interact: На что наведён прицел	interact.aim
+catalog	interact: Кровать: пустила или нет и почему, сколько ждали	interact.bed
+catalog	interact: Сущность с сущностью: толкнула, села, попала снарядом	interact.bump, interact.mount
+catalog	interact: Сущность с блоком: нажимная плита, посевы, паутина, портал	interact.plate, interact.trampled, interact.web, interact.portal
+catalog	world: Блок изменён: было, стало, кто или что изменило	world.block, block_changes
+catalog	world: Взрыв: где, сила, что разрушено, кого задело	world.explosion
+catalog	world: Погода, молния, сон, смена измерения, сохранение мира	world.weather, world.night_skipped, entity.spawn, interact.bed, world.open, world.save, sky_ticks
+catalog	world: Мир создан, открыт, закрыт. Время, сложность, точка появления: в начал	world.open, world.close, stat.up, field.change
+catalog	world: Команда выполнена (/give, /tp и другие), режим игры сменён	ui.sent, world.mode
+catalog	world: Рассадник: кого и когда выпустил. Печь: зажглась, погасла, приготовила	entity.spawn, world.furnace
+catalog	world: Коды worldEvent: дверь, раздатчик, тушение огня, разрушение блока	world.event
+catalog	world: Жидкости, огонь, рост растений, падение песка	world.block, block_changes
+catalog	world: Редстоун и поршни: что изменилось и что это вызвало	world.block, world.piston, block_changes
+catalog	world: Участок создан, загружен, выгружен, за сколько	world.chunk
+catalog	world: Что создано в новом участке: руда, деревья, озёра, подземелья	world.decorated, block_changes
+catalog	world: Отложенные и случайные тики блоков	world.schedule, world.scheduled_tick, world.random_tick
+catalog	world: Обращение к случайности: кто, какой генератор	world.random
+catalog	render: Ошибка OpenGL	render.gl_error
+catalog	render: Долгий кадр: сколько и на что ушло	render.slow_frame
+catalog	render: Окно: размер, полный экран, потеря и возврат фокуса	render.window, render.focus, render.fullscreen
+catalog	render: Каждый кадр: время, тиков в кадре, участков нарисовано и в очереди, су	frames, drawn_frames, render.built
+catalog	render: Участок перестроен: из-за чего, в каком потоке, за сколько, сколько гр	render.built
+catalog	render: Сущность скрыта и каким модом	render.hidden, render.shown
+catalog	render: Освещение: сколько обновлений, где, кто считал	light_rows
+catalog	render: Контрольная сумма построенного участка: ловит случайные светлые квадра	render.built, render.stale
+catalog	render: Вид игрока: от третьего лица, без интерфейса, экран отладки, плавная к	render.view
+catalog	render: Набор текстур сменён	render.texture_pack
+catalog	render: Частицы: имя, где, сколько, кто выпустил	render.particles
+catalog	render: Анимация: удар рукой, покраснение от урона, наклон камеры	render.swing, render.red
+catalog	render: Свет и цвет каждой грани участка	render.sides
+catalog	render: Построено по старому: в мире уже другие свет или блоки, а перестраиват	render.stale
+catalog	render: Состояние OpenGL: что включено, когда стало другим	render.gl_state, render.gl_error
+catalog	sound: Звук: имя, где, громкость, высота, кто издал, слышен ли и почему нет	sound.play
+catalog	sound: То же, но дальше слышимости	sound.play
+catalog	sound: Частые звуки: шаги, стук при ломании, дождь, вода, огонь, гул портала	sound.play
+catalog	sound: Файла нет, первый раз на каждое имя	sound.play
+catalog	sound: Музыка и пластинки: начались, кончились	sound.music, sound.music_end, sound.record, sound.record_end
+catalog	sound: Звуковая система: состояние	sound.system
+catalog	sound: Звуковая система жалуется: первый раз на каждую жалобу, дальше	sound.system_error
+catalog	sound: Звук вытеснен другими: одновременно играет не больше 28	sound.displaced
+catalog	ui: Экран открыт и закрыт, чем вызвано	ui.open, ui.close
+catalog	ui: Сообщения в чате и надписи над панелью	ui.message, ui.overlay
+catalog	ui: Кнопка на экране нажата: какая	ui.button
+catalog	ui: Настройка изменена: было, стало	ui.option, ui.config
+catalog	stat: Достижение получено: какое, за что, на каком тике	stat.achievement.get
+catalog	stat: Достижение не засчитано: не хватает предыдущего и какого. Игра об этом	stat.achievement.blocked
+catalog	stat: Надпись о достижении или подсказка показана и скрыта	stat.toast, stat.toast_end
+catalog	stat: Все полученные достижения и вся статистика: в начале и в конце записи	stat.list
+catalog	stat: Статистика выросла: какая, на сколько, из-за чего. Пройденный путь: ит	stat.up
+catalog	stat: Каждая прибавка пройденного пути	stat.step
+catalog	stat: Файл статистики прочитан, сохранён, испорчен. Без имени файла: в нём и	stat.file
+catalog	stat: Достижения и статистика, добавленные модами	stat.up, stat.achievement.get
+catalog	field: Поле игрока, мира или сущности рядом изменилось, а события об этом нет	field.change
+catalog	field: Поля, которые меняются сами каждый тик: возраст, анимация	field.change, field.noisy
+catalog	system: Вылет с полным стеком	system.crash
+catalog	system: Чужой поток тронул игровое состояние: что, кто, стек. Повторы: сколько	system.thread_violation, system.thread_repeat
+catalog	system: Чужой поток, известный безопасный случай: один раз, с объяснением	system.thread_known
+catalog	system: Несколько тиков за кадр	system.catch_up
+catalog	system: Пауза сборщика мусора дольше 20 мс	system.gc_pause
+catalog	system: Предупреждения и ошибки из журнала игры и модов, привязанные к тику	system.log, system.log_repeat
+catalog	system: Время тика по частям: сущности, мир, свет, звук	system.tick_time
+catalog	system: Память, занятость потоков, раз в секунду	system.memory
+catalog	system: Видеокарта, драйвер, процессор, объём памяти, настройки игры и модов:	passport

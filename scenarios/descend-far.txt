@@ -1,0 +1,21 @@
+# Long flights of stairs, each in a place where nobody has been: the world around is being made and drawn, and lamps beside the steps
+# go on and off, so that light is counted all the way down. Eight flights of thirty-six steps, no jump, no damage.
+world mobs no
+world view 1
+at 8 look -90 0
+at 10 key forward down
+repeat m 8
+at 20+260*m fill 196+400*m 60 -4 250+400*m 125 8 0
+at 20+260*m fill 196+400*m 118 0 204+400*m 118 3 1
+repeat k 36
+at 21+260*m fill 205+400*m+1*k 118-1*k 0 205+400*m+1*k 118-1*k 3 53 1
+done
+at 21+260*m fill 241+400*m 82 0 250+400*m 82 3 1
+at 21+260*m time 14000
+at 22+260*m place 200.5+400*m+0.07*m 119 0.5+0.35*m
+repeat b 10
+at 40+260*m+20*b fill 206+400*m+4*b 122-4*b 5 206+400*m+4*b 122-4*b 5 89
+at 50+260*m+20*b fill 206+400*m+4*b 122-4*b 5 206+400*m+4*b 122-4*b 5 0
+done
+done
+at 2100 end

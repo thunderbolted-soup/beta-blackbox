@@ -1,0 +1,100 @@
+# Every kind of mob for eight seconds beside the player in a closed yard at night: who hurts, how much, how they walk.
+world mobs no
+at 5 fill -4 95 -4 14 100 14 1
+at 5 fill -4 101 -4 14 106 14 0
+at 5 fill -4 101 -4 14 104 -4 1
+at 5 fill -4 101 14 14 104 14 1
+at 5 fill -4 101 -4 -4 104 14 1
+at 5 fill 14 101 -4 14 104 14 1
+at 5 place 3.5 101 5.5
+at 5 look -90 0
+at 6 time 18000
+at 20 spawn Zombie 9.5 101 5.5
+at 60 health 20
+at 100 health 20
+at 140 health 20
+at 170 clear
+at 171 health 20
+at 171 place 3.5 101 5.5
+at 171 fill -3 95 -3 13 100 13 1
+at 180 spawn Skeleton 9.5 101 5.5
+at 220 health 20
+at 260 health 20
+at 300 health 20
+at 330 clear
+at 331 health 20
+at 331 place 3.5 101 5.5
+at 331 fill -3 95 -3 13 100 13 1
+at 340 spawn Spider 9.5 101 5.5
+at 380 health 20
+at 420 health 20
+at 460 health 20
+at 490 clear
+at 491 health 20
+at 491 place 3.5 101 5.5
+at 491 fill -3 95 -3 13 100 13 1
+at 500 spawn Creeper 9.5 101 5.5
+at 540 health 20
+at 580 health 20
+at 620 health 20
+at 650 clear
+at 651 health 20
+at 651 place 3.5 101 5.5
+at 651 fill -3 95 -3 13 100 13 1
+at 660 spawn Slime 9.5 101 5.5
+at 700 health 20
+at 740 health 20
+at 780 health 20
+at 810 clear
+at 811 health 20
+at 811 place 3.5 101 5.5
+at 811 fill -3 95 -3 13 100 13 1
+at 820 spawn PigZombie 9.5 101 5.5
+at 860 health 20
+at 900 health 20
+at 940 health 20
+at 970 clear
+at 971 health 20
+at 971 place 3.5 101 5.5
+at 971 fill -3 95 -3 13 100 13 1
+at 980 spawn Wolf 9.5 101 5.5
+at 1020 health 20
+at 1060 health 20
+at 1100 health 20
+at 1130 clear
+at 1131 health 20
+at 1131 place 3.5 101 5.5
+at 1131 fill -3 95 -3 13 100 13 1
+at 1140 spawn Giant 9.5 101 5.5
+at 1180 health 20
+at 1220 health 20
+at 1260 health 20
+at 1290 clear
+at 1291 health 20
+at 1291 place 3.5 101 5.5
+at 1291 fill -3 95 -3 13 100 13 1
+at 1300 spawn Ghast 9.5 101 5.5
+at 1340 health 20
+at 1380 health 20
+at 1420 health 20
+at 1450 clear
+at 1451 health 20
+at 1451 place 3.5 101 5.5
+at 1451 fill -3 95 -3 13 100 13 1
+at 1460 spawn Squid 9.5 101 5.5
+at 1500 health 20
+at 1540 health 20
+at 1580 health 20
+at 1610 clear
+at 1611 health 20
+at 1611 place 3.5 101 5.5
+at 1611 fill -3 95 -3 13 100 13 1
+at 1620 spawn Chicken 9.5 101 5.5
+at 1660 health 20
+at 1700 health 20
+at 1740 health 20
+at 1770 clear
+at 1771 health 20
+at 1771 place 3.5 101 5.5
+at 1771 fill -3 95 -3 13 100 13 1
+at 1780 end

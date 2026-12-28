@@ -1,0 +1,31 @@
+# Straight down flights of stairs without a jump, each of the four ways, sixteen steps with nothing under them. Eleven starts each way,
+# a little further every time: where the feet are when a step ends decides everything. No damage here, and no fall over a block.
+world mobs no
+at 5 fill -30 60 -30 30 80 30 0
+at 5 fill -30 81 -30 30 125 30 0
+at 5 fill -30 82 -30 30 82 30 1
+at 5 fill -4 100 -4 4 100 4 1
+repeat k 16
+at 6 fill 5+1*k 100-1*k -2 5+1*k 100-1*k 2 53 1
+at 6 fill -5-1*k 100-1*k -2 -5-1*k 100-1*k 2 53 0
+at 6 fill -2 100-1*k 5+1*k 2 100-1*k 5+1*k 53 3
+at 6 fill -2 100-1*k -5-1*k 2 100-1*k -5-1*k 53 2
+done
+at 7 fill 21 84 -2 28 84 2 1
+at 7 fill -28 84 -2 -21 84 2 1
+at 7 fill -2 84 21 2 84 28 1
+at 7 fill -2 84 -28 2 84 -21 1
+at 8 time 6000
+at 8 place 0.5 101 0.5
+at 10 key forward down
+repeat n 11
+at 20+520*n look -90 0
+at 20+520*n place 0.5+0.041*n 101 -1.1+0.23*n
+at 150+520*n look 90 0
+at 150+520*n place 0.5-0.041*n 101 -1.1+0.23*n
+at 280+520*n look 0 0
+at 280+520*n place -1.1+0.23*n 101 0.5+0.041*n
+at 410+520*n look 180 0
+at 410+520*n place -1.1+0.23*n 101 0.5-0.041*n
+done
+at 5750 end

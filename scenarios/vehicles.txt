@@ -1,0 +1,37 @@
+# A minecart over a powered rail into a block, a boat across a pond into its bank.
+world mobs no
+at 5 fill -4 95 -4 40 100 24 1
+at 5 fill -4 101 -4 40 112 24 0
+at 5 place 0.5 101 4.5
+at 5 look -90 0
+at 6 time 6000
+at 7 fill 2 101 4 20 101 4 66 1
+at 7 block 6 102 4 1
+at 7 block 6 102 4 0
+at 7 block 8 101 4 27 9
+at 7 block 8 100 4 76 5
+at 7 fill 22 101 4 22 101 4 1
+at 10 spawn Minecart 4.5 101.5 4.5
+at 20 place 3.0 101 4.5
+at 20 look -90 35
+at 30 mouse right down
+at 31 mouse right up
+at 40 key forward down
+at 140 mouse right down
+at 141 mouse right up
+at 145 key forward up
+at 150 clear
+at 151 fill 0 100 12 36 100 20 9
+at 151 fill 0 99 12 36 99 20 1
+at 152 spawn Boat 4.5 101.2 16.5
+at 160 place 4.5 101 14.5
+at 160 fill 4 100 14 4 100 14 1
+at 160 look 0 40
+at 170 mouse right down
+at 171 mouse right up
+at 175 look -90 20
+at 180 key forward down
+at 330 key forward up
+at 340 mouse right down
+at 341 mouse right up
+at 380 end

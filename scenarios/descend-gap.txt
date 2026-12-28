@@ -1,0 +1,25 @@
+# The check of the checks: stairs with some steps missing. A small one does not hurt, a larger one has to.
+world mobs no
+at 5 fill -8 82 -8 40 125 14 0
+at 5 fill -8 82 -8 40 82 14 1
+at 5 fill -4 100 0 4 100 8 1
+repeat k 4
+at 6 fill 5+1*k 100-1*k 0 5+1*k 100-1*k 8 53 1
+done
+# where the flight breaks off the floor lies at 96, at 95 and at 94, by thirds
+at 7 fill 9 95 0 30 95 2 1
+at 7 fill 9 94 3 30 94 5 1
+at 7 fill 9 93 6 30 93 8 1
+at 8 time 6000
+at 8 place 0.5 101 1.5
+at 9 look -90 0
+at 10 key forward down
+repeat n 5
+at 20+240*n health 20
+at 20+240*n place 3.5+0.04*n 101 1.5
+at 100+240*n health 20
+at 100+240*n place 3.5+0.04*n 101 4.5
+at 180+240*n health 20
+at 180+240*n place 3.5+0.04*n 101 7.5
+done
+at 1220 end

@@ -1,0 +1,33 @@
+# Into water, swimming, out over the edge, a fall into water, a stream; then lava and what burns after it.
+# It begins at 700: in a new world the queue of waiting ticks is full for the first hundreds, and when water flows then depends on the land.
+world mobs no
+at 5 fill -4 95 -4 30 100 12 1
+at 5 fill -4 101 -4 30 112 12 0
+at 5 place 0.5 101 4.5
+at 5 look -90 0
+at 6 time 6000
+at 707 fill 4 96 0 26 100 8 9
+at 720 key forward down
+at 800 key jump down
+at 870 key jump up
+at 940 key jump down
+at 1000 key jump up
+at 1010 key forward up
+at 1030 place 14.5 109 4.5
+at 1080 health 20
+at 1100 fill 4 101 0 26 104 8 9 7
+at 1100 place 10.5 103 4.5
+at 1120 key forward down
+at 1160 key forward up
+# lava
+at 1170 fill 4 96 0 26 104 8 0
+at 1171 fill 4 96 0 26 97 8 11
+at 1172 place 8.5 100 4.5
+at 1172 health 20
+at 1180 key forward down
+at 1200 key jump down
+at 1220 key jump up
+at 1220 key forward up
+at 1221 place 0.5 101 4.5
+at 1221 health 20
+at 1300 end

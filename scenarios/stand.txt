@@ -1,0 +1,9 @@
+# Nothing happens to the player: there must be no damage in the recording.
+world mobs no
+at 5 fill -2 100 -2 18 100 18 1
+at 5 fill -2 101 -2 18 104 18 0
+at 5 place 8.5 101 8.5
+at 6 time 6000
+at 60 place 8.5 103 8.5
+at 150 truth 8
+at 180 end

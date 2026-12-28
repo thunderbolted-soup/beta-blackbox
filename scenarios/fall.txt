@@ -1,0 +1,9 @@
+# A fall from 12 blocks onto stone: the feet start at 113.01, so it is 10 of damage.
+world mobs no
+at 5 fill -2 100 -2 18 100 18 1
+at 5 fill -2 101 -2 18 104 18 0
+at 5 place 8.5 101 8.5
+at 6 time 6000
+at 60 place 8.5 113 8.5
+at 150 truth 8
+at 180 end

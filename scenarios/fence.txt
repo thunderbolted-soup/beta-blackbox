@@ -1,0 +1,16 @@
+# A fence from the side, against it with a jump, onto it from above in its middle, at its edge and beside its post.
+world mobs no
+at 5 fill -4 95 -4 60 100 12 1
+at 5 fill -4 101 -4 60 112 12 0
+at 5 place 30.0 101 4.5
+at 5 look -90 0
+at 6 time 6000
+at 7 fill 32 101 0 32 101 8 85
+at 20 key forward down
+at 60 key jump down
+at 100 key jump up
+at 110 key forward up
+at 120 place 32.5 104 4.5
+at 150 place 32.95 104 4.95
+at 180 place 32.0 104 4.2
+at 210 end

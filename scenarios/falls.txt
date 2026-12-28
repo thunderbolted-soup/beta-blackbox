@@ -1,0 +1,15 @@
+# From 3, 4, 6, 10 and 20 blocks onto stone: the damage is height - 3, rounded up.
+world mobs no
+at 5 fill -2 90 -2 18 100 18 1
+at 5 fill -2 101 -2 18 125 18 0
+at 5 place 8.5 101 8.5
+at 6 time 6000
+at 20 place 8.5 104 8.5
+at 70 place 8.5 105 8.5
+at 120 health 20
+at 120 place 8.5 107 8.5
+at 170 health 20
+at 170 place 8.5 111 8.5
+at 230 health 20
+at 230 place 8.5 121 8.5
+at 300 end

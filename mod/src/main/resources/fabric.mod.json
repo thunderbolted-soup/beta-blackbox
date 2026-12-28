@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "blackbox",
+  "version": "${version}",
+  "name": "Beta Blackbox",
+  "description": "Remembers the last minutes of play, so a sudden bug can be looked at afterwards.",
+  "authors": ["nv"],
+  "contact": { "homepage": "${repo_url}", "sources": "${repo_url}", "issues": "${repo_url}/issues" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "stationapi:event_bus_client": ["blackbox.mod.Keys"],
+    "gcapi3": ["blackbox.mod.Config"],
+    "gcapi3:postload": ["blackbox.mod.Config"]
+  },
+  "mixins": ["blackbox.mixins.json", "blackbox.viewer.mixins.json", "blackbox.halite.mixins.json"],
+  "depends": { "fabricloader": ">=0.19.5", "stationapi": "*", "gcapi3": ">=3.2.5" }
+}

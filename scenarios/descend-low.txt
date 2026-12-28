@@ -1,0 +1,31 @@
+# Down under a ceiling, without a jump: steps of half a block and of a whole one, with room for three blocks, and two over whole ones,
+# straight and along both walls. Where the ceiling is low the player may be stuck; that is no fault. No damage here.
+world mobs no
+at 5 fill -8 82 -8 40 125 24 0
+at 5 fill -8 82 -8 40 82 24 1
+# a tunnel in the solid: stairs at z 0 to 1, whole blocks at z 6 to 7, whole blocks and two high at z 12 to 13
+at 5 fill -5 84 -2 30 106 15 1
+at 6 fill -4 101 0 4 103 1 0
+at 6 fill -4 101 6 4 103 7 0
+at 6 fill -4 101 12 4 102 13 0
+repeat k 14
+at 6 fill 5+1*k 100-1*k 0 5+1*k 103-1*k 1 0
+at 7 fill 5+1*k 100-1*k 0 5+1*k 100-1*k 1 53 1
+at 6 fill 5+1*k 100-1*k 6 5+1*k 102-1*k 7 0
+at 6 fill 5+1*k 100-1*k 12 5+1*k 102-1*k 13 0
+done
+at 6 fill 19 87 0 28 89 1 0
+at 6 fill 19 87 6 28 89 7 0
+at 6 fill 19 87 12 28 89 13 0
+at 8 time 6000
+at 8 place 0.5 101 1
+at 10 key forward down
+repeat n 13
+at 20+300*n look -100+1.7*n 0
+at 20+300*n place 2.5+0.041*n 101 0.5+0.09*n
+at 120+300*n look -100+1.7*n 0
+at 120+300*n place 2.5+0.041*n 101 6.5+0.09*n
+at 220+300*n look -100+1.7*n 0
+at 220+300*n place 2.5+0.041*n 101 12.5+0.09*n
+done
+at 3920 end

@@ -1,0 +1,9 @@
+plugins { `java-library` }
+repositories { mavenCentral() }
+dependencies {
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+// the vanilla agent runs on Java 8, see ADR-0003
+tasks.compileJava { options.release = 8; options.compilerArgs.add("-Xlint:-options") }
+tasks.test { useJUnitPlatform() }

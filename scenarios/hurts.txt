@@ -1,0 +1,36 @@
+# Every reason of damage the plain game has without mobs, one after another.
+world mobs no
+at 5 fill -2 90 -2 18 100 18 1
+at 5 fill -2 101 -2 18 108 18 0
+at 5 place 8.5 101 8.5
+at 6 time 6000
+# cactus: it stands on sand and is touched from the side
+at 20 fill 9 100 8 9 100 8 12
+at 20 fill 9 101 8 9 101 8 81
+at 21 place 8.75 101 8.5
+at 40 fill 9 101 8 9 101 8 0
+at 45 health 20
+# inside stone
+at 50 place 4.5 101 4.5
+at 51 fill 4 101 4 4 102 4 1
+at 70 fill 4 101 4 4 102 4 0
+at 75 health 20
+# lava, then what still burns
+at 90 fill 12 101 12 12 101 12 11
+at 90 place 12.5 101 12.5
+at 92 fill 11 101 11 13 101 13 0
+at 92 place 8.5 101 8.5
+at 92 health 20
+at 150 health 20
+# under water until the air is gone; it puts the fire out too
+at 160 fill 3 101 11 7 105 15 1
+at 160 fill 4 101 12 6 104 14 9
+at 160 place 5.5 101 13.5
+at 400 health 20
+at 520 health 20
+at 540 truth 8
+at 545 place 8.5 101 8.5
+at 550 health 20
+# out of the world
+at 560 place 8.5 -70 8.5
+at 600 end

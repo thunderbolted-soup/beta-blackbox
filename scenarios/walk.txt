@@ -1,0 +1,24 @@
+# Walking, sneaking, jumping, up a stair, against a wall, down again: all of it by the keys, no mobs.
+world mobs no
+at 5 fill -4 100 -4 30 100 12 1
+at 5 fill -4 101 -4 30 108 12 0
+at 5 place 0.5 101 4.5
+at 5 look -90 0
+at 6 time 6000
+# a stair of whole blocks, a slab, a stair block facing the walker, then a wall
+at 7 fill 12 101 0 20 101 8 1
+at 7 fill 8 101 0 8 101 8 44
+at 7 fill 21 101 0 21 104 8 1
+at 20 key forward down
+at 50 key jump down
+at 60 key jump up
+at 75 key left down
+at 85 key left up
+at 90 key sneak down
+at 110 key sneak up
+at 130 key jump down
+at 140 key jump up
+at 200 key forward up
+at 210 key back down
+at 270 key back up
+at 290 end

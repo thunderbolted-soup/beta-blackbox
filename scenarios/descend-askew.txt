@@ -1,0 +1,41 @@
+# Down a flight of stairs at a slant, without a jump: a wall on one side, a fence on the other, so the player slides along them.
+# Then with two keys at once, then sneaking along an open edge. No damage here.
+world mobs no
+at 5 fill -8 82 -8 40 125 14 0
+at 5 fill -8 82 -8 40 82 14 1
+at 5 fill -4 100 0 4 100 3 1
+repeat k 16
+at 6 fill 5+1*k 100-1*k 0 5+1*k 100-1*k 3 53 1
+at 6 fill 5+1*k 99-1*k -1 5+1*k 104-1*k -1 1
+at 6 fill 5+1*k 99-1*k 4 5+1*k 100-1*k 4 1
+at 6 fill 5+1*k 101-1*k 4 5+1*k 101-1*k 4 85
+done
+at 7 fill 21 84 0 30 84 3 1
+at 7 fill -4 100 -1 4 103 -1 1
+at 7 fill -4 101 4 4 101 4 85
+at 8 time 6000
+at 8 place 0.5 101 1.5
+at 10 key forward down
+# at the wall and at the fence, from nearly straight to nearly across
+repeat n 20
+at 20+110*n look -92-4*n 0
+at 20+110*n place 1.5+0.053*n 101 0.4+0.11*n
+done
+repeat n 20
+at 2220+110*n look -88+4*n 0
+at 2220+110*n place 1.5+0.053*n 101 3.6-0.11*n
+done
+at 4420 key left down
+repeat n 7
+at 4420+110*n look -90+6*n 0
+at 4420+110*n place 2.5+0.081*n 101 2+0.1*n
+done
+at 5190 key left up
+# half on the edge: the fence is gone
+at 5190 fill 3 82 4 30 104 4 0
+at 5191 key sneak down
+repeat n 3
+at 5192+320*n look -90 0
+at 5192+320*n place 3.5 101 3.7+0.2*n
+done
+at 6152 end

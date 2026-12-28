@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "id": "testkit", "version": "${version}", "name": "Blackbox test driver", "environment": "client",
+  "entrypoints": { "stationapi:event_bus": ["testkit.Modded"] },
+  "mixins": ["testkit.mixins.json"], "suggests": { "blackbox": "*" } }

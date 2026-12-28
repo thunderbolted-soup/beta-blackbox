@@ -1,0 +1,46 @@
+# Чем сборка отличается от чистой игры нарочно. Читает bbx diff, раздел «as intended».
+# Между столбцами табуляция: сценарий, кто.поле, тик или ОТ..ДО (когда поле разошлось впервые), мод (имя из паспорта), почему так задумано.
+# Строка только после опыта: выключили настройку мода (testgame.py --set), и отличие пропало.
+fence	player.x	29..30	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.vx	29..30	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.hitWall	29..30	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.askX	29..30	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.y	156..157	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.vy	156..157	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.feetY	156..157	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.fall	156..157	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.ground	156..157	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+fence	player.askY	156..157	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one can come closer to it and lands on its post only
+bed	player.yaw	31	unitweaks	sleepingCameraRotationFix: the view in a bed is turned along it
+bed	player.pitch	31	unitweaks	sleepingCameraRotationFix: the view in a bed is turned along it
+blocks	item.there	228	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.y	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.feetY	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.item	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.vy	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.fall	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.ground	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.x	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.vx	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.askX	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+blocks	player.askY	331..341	unitweaks	allowTrapdoorsWithoutSupport: a trapdoor with nothing beside it stays; in the plain game it drops as an item
+mobs	chicken.x	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+mobs	chicken.z	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+mobs	chicken.vx	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+mobs	chicken.vz	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+mobs	chicken.yaw	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+mobs	chicken.body	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+mobs	chicken.pitch	1649..1693	unitweaks	expandChickenHitbox: a chicken is larger, so it runs into things elsewhere
+descend-askew	player.x	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.y	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.z	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.vx	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.vy	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.vz	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.askX	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.askY	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.askZ	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.feetY	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.fall	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.ground	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it
+descend-askew	player.hitWall	2235..2243	unitweaks	fenceBoundingBoxFix: a fence is as thin as it looks, one who slides along it goes closer to it

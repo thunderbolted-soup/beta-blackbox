@@ -1,0 +1,23 @@
+# Ice, soul sand, cobweb, slabs, a trapdoor, a cactus. A fence has its own, fence.txt: there the pack means to be different.
+world mobs no
+at 5 fill -4 95 -4 60 100 12 1
+at 5 fill -4 101 -4 60 112 12 0
+at 5 place 0.5 101 4.5
+at 5 look -90 0
+at 6 time 6000
+at 7 fill 2 100 0 14 100 8 79
+at 7 fill 18 100 0 24 100 8 88
+at 7 fill 28 101 0 28 102 8 30
+at 7 fill 38 101 0 40 101 8 44
+at 7 fill 44 101 0 44 101 8 96 0
+at 7 fill 48 101 0 48 101 8 81
+at 7 fill 48 100 0 48 100 8 12
+at 20 key forward down
+at 190 place 26.0 101 4.5
+at 390 place 34.5 101 4.5
+at 390 key forward down
+at 440 place 42.5 101 4.5
+at 470 health 20
+at 470 place 46.0 101 4.5
+at 510 key forward up
+at 520 end

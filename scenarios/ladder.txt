@@ -1,0 +1,22 @@
+# Up a ladder, hanging on it, sliding down, falling onto it from above.
+world mobs no
+at 5 fill -4 95 -4 20 100 12 1
+at 5 fill -4 101 -4 20 125 12 0
+at 5 place 0.5 101 4.5
+at 5 look -90 0
+at 6 time 6000
+at 7 fill 6 101 0 6 112 8 1
+at 7 fill 5 101 4 5 112 4 65 4
+at 20 place 4.0 101 4.5
+at 20 key forward down
+at 160 key forward up
+# lets go and slides; sneaks and hangs; falls onto the ladder from above
+at 170 key sneak down
+at 200 key sneak up
+at 260 health 20
+at 260 place 5.5 112 4.5
+at 290 key back down
+at 292 key back up
+at 340 health 20
+at 340 place 5.5 121 4.5
+at 400 end

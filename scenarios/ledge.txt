@@ -1,0 +1,61 @@
+# Off the edge of a block under a ceiling two blocks high, against the side of another block of the same height.
+# Twenty-four starts, 0.05 apart, since it takes the edge and the side in one tick.
+world mobs no
+at 5 fill -4 99 -4 24 100 14 1
+at 5 fill -4 101 -4 24 103 14 0
+at 5 fill -4 104 -4 24 104 14 1
+at 5 fill 0 101 0 9 101 5 1
+at 5 fill 10 101 6 20 101 12 1
+at 5 place 5.5 102 2.5
+at 5 look -45 0
+at 6 time 6000
+at 10 key forward down
+at 20 place 8.5 102 3.60
+at 20 health 20
+at 55 place 8.5 102 3.65
+at 55 health 20
+at 90 place 8.5 102 3.70
+at 90 health 20
+at 125 place 8.5 102 3.75
+at 125 health 20
+at 160 place 8.5 102 3.80
+at 160 health 20
+at 195 place 8.5 102 3.85
+at 195 health 20
+at 230 place 8.5 102 3.90
+at 230 health 20
+at 265 place 8.5 102 3.95
+at 265 health 20
+at 300 place 8.5 102 4.00
+at 300 health 20
+at 335 place 8.5 102 4.05
+at 335 health 20
+at 370 place 8.5 102 4.10
+at 370 health 20
+at 405 place 8.5 102 4.15
+at 405 health 20
+at 440 place 8.5 102 4.20
+at 440 health 20
+at 475 place 8.5 102 4.25
+at 475 health 20
+at 510 place 8.5 102 4.30
+at 510 health 20
+at 545 place 8.5 102 4.35
+at 545 health 20
+at 580 place 8.5 102 4.40
+at 580 health 20
+at 615 place 8.5 102 4.45
+at 615 health 20
+at 650 place 8.5 102 4.50
+at 650 health 20
+at 685 place 8.5 102 4.55
+at 685 health 20
+at 720 place 8.5 102 4.60
+at 720 health 20
+at 755 place 8.5 102 4.65
+at 755 health 20
+at 790 place 8.5 102 4.70
+at 790 health 20
+at 825 place 8.5 102 4.75
+at 825 health 20
+at 860 end
