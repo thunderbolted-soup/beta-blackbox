@@ -21,7 +21,7 @@ public final class Dice {
     static Names names;
     static Thread game;
     static long ticks;
-    /** World.<init>#1:200000 writes down who draws the first of these numbers: two games part where another one asks. */
+    /** World.<init>#1:200000, or #1:1300-1315:200000 for those ticks, writes down who draws these numbers: two games part where another one asks. */
     static String traced;
     static Draws draws;
 
@@ -33,7 +33,7 @@ public final class Dice {
         synchronized (COUNTS) {
             String place = place(where);
             int count = COUNTS.computeIfAbsent(place, k -> new int[1])[0]++;
-            if (traced != null && traced.startsWith(place + "#" + count + ":")) made = draws = new Draws(Integer.parseInt(traced.substring(traced.lastIndexOf(':') + 1)));
+            if (traced != null && traced.startsWith(place + "#" + count + ":")) made = draws = new Draws(traced.substring(traced.indexOf(':') + 1));
             made.setSeed(mix(place, count));
             if (early != null) early.add(new Object[]{made, place, count});
             return made;

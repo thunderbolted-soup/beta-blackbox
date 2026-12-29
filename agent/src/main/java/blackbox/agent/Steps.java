@@ -48,6 +48,8 @@ final class Steps {
         has("truth", 1, 1); // chunks around the player, for bbx same
         has("save", 1, 1);
         has("end", 0, 0);
+        has("quit", 0, 0); // leaves as the cross of the window does, saving nothing of its own
+        has("menu", 0, 0); // leaves by "Save and quit to title", then closes
     }
 
     static final class Step {

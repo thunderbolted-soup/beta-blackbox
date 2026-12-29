@@ -1,0 +1,65 @@
+# What is built and then lost when the window is closed. Gold blocks at the centres of nine chunks, a height for each time.
+world mobs no
+at 5 fill -16 110 -16 31 110 31 1
+at 5 fill -16 111 -16 31 126 31 0
+at 5 place 0.5 111 0.5
+at 6 time 6000
+at 100 block -8 115 -8 41
+at 100 block -8 115 8 41
+at 100 block -8 115 24 41
+at 100 block 8 115 -8 41
+at 100 block 8 115 8 41
+at 100 block 8 115 24 41
+at 100 block 24 115 -8 41
+at 100 block 24 115 8 41
+at 100 block 24 115 24 41
+at 800 block -8 116 -8 41
+at 800 block -8 116 8 41
+at 800 block -8 116 24 41
+at 800 block 8 116 -8 41
+at 800 block 8 116 8 41
+at 800 block 8 116 24 41
+at 800 block 24 116 -8 41
+at 800 block 24 116 8 41
+at 800 block 24 116 24 41
+at 900 fill 584 110 -16 631 110 31 1
+at 900 fill 584 111 -16 631 126 31 0
+at 900 place 600.5 111 0.5
+at 1000 block 584 118 -8 41
+at 1000 block 584 118 8 41
+at 1000 block 584 118 24 41
+at 1000 block 600 118 -8 41
+at 1000 block 600 118 8 41
+at 1000 block 600 118 24 41
+at 1000 block 616 118 -8 41
+at 1000 block 616 118 8 41
+at 1000 block 616 118 24 41
+at 1250 block 584 119 -8 41
+at 1250 block 584 119 8 41
+at 1250 block 584 119 24 41
+at 1250 block 600 119 -8 41
+at 1250 block 600 119 8 41
+at 1250 block 600 119 24 41
+at 1250 block 616 119 -8 41
+at 1250 block 616 119 8 41
+at 1250 block 616 119 24 41
+at 1300 give 8 264 5
+at 1380 block -8 117 -8 41
+at 1380 block -8 117 8 41
+at 1380 block -8 117 24 41
+at 1380 block 8 117 -8 41
+at 1380 block 8 117 8 41
+at 1380 block 8 117 24 41
+at 1380 block 24 117 -8 41
+at 1380 block 24 117 8 41
+at 1380 block 24 117 24 41
+at 1380 block 584 120 -8 41
+at 1380 block 584 120 8 41
+at 1380 block 584 120 24 41
+at 1380 block 600 120 -8 41
+at 1380 block 600 120 8 41
+at 1380 block 600 120 24 41
+at 1380 block 616 120 -8 41
+at 1380 block 616 120 8 41
+at 1380 block 616 120 24 41
+at 1400 menu

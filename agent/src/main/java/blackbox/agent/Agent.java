@@ -11,7 +11,7 @@ import java.util.Map;
  * Records the plain game as the mod records the modded one, docs/adr/0040. -javaagent:blackbox-agent.jar=names=FILE;dir=FOLDER;scenario=FILE;seed=N
  * To try the agent itself: record=no; loose=yes leaves chance and time alone; poke=at 90 push 0.000001 0 0 is a step that
  * the recording does not tell of; pulse=FILE writes the state of the game as one number a tick.
- * trace=World.<init>#1:200000 writes who draws from that Random into draws.txt.
+ * trace=World.<init>#1:200000 writes who draws from that Random into draws.txt, #1:1300-1315:200000 only in those ticks.
  * side=modded: the game of Babric with its mods. The agent only leads it, the mod records.
  * Nothing of the game is changed on the disk.
  */

@@ -42,6 +42,11 @@ public final class Drive {
     private Drive() {
     }
 
+    /** The tick of the scenario, -1 before the world is there. */
+    static long at() {
+        return at;
+    }
+
     public static void begin(Object game) {
         try {
             if (of == null) {
@@ -197,10 +202,20 @@ public final class Drive {
             case "save":
                 if (teller != null) teller.save(s.args[0]);
                 break;
+            case "menu":
+                of.setWorld.invoke(mc, (Object) null); // what the button does in a single player world
+                of.setScreen.invoke(mc, of.titleScreen.getDeclaredConstructor().newInstance());
+                of.scheduleStop.invoke(mc);
+                break;
+            case "quit":
+                of.scheduleStop.invoke(mc); // the loop calls this and nothing else when the window is closed
+                break;
             case "end":
                 if (teller != null) teller.save("end");
                 if (pulse != null) pulse.close(world);
                 if (Dice.draws != null) Dice.draws.close();
+                // the pack leaves chunks unwritten when it quits, and two worlds on disk could not be compared
+                of.saveWorld.invoke(world, true, null);
                 of.scheduleStop.invoke(mc);
                 break;
             default:

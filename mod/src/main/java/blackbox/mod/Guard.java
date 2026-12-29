@@ -36,7 +36,7 @@ public final class Guard {
         OWN_CHUNK("chunk", true, "the chunk is not in the world yet, no other thread can see it"),
         SHINEKO_LIGHT("light", true, "Shineko counts light in its own thread by design; two lights share a byte, so at worst one square "
                 + "keeps a wrong light until the next update, blocks are not touched"),
-        FIRST_SECTION("section", true, "Halite keeps the section that was made first and gives it to the other thread too, nothing is lost"),
+        FIRST_SECTION("section", true, "the section that was made first stays and the other thread gets it too (a fix in Halite or StationAPI), nothing is lost"),
         LOCKED_RENDERERS("renderers", true, "the caller holds the lock that the game takes too"),
         OWN_BOUNDS("bounds", true, "a copy of the block that belongs to this thread, not the block of the game");
 
@@ -117,14 +117,15 @@ public final class Guard {
     }
 
     /**
-     * A new section, made because something is written into it. Without the fix in Halite a second thread making it
+     * A new section, made because something is written into it. Without the fix (in our Halite or in our StationAPI) a second thread making it
      * too loses what is in the first.
      */
     public static void section(Chunk chunk, int y) {
         if (foreign()) at(Sections.FIRST_STAYS ? Spot.FIRST_SECTION : Spot.SECTION, chunk, 0, y, 0);
     }
 
-    /** Asked once, when a foreign thread first makes a section. The fix is a method that Halite adds to the chunk class. */
+    /** Asked once, when a foreign thread first makes a section. The fix is a method that Halite adds to the chunk class,
+     * or the handle that our fork of StationAPI stores a section with. */
     private static final class Sections {
         static final boolean FIRST_STAYS = look();
 
@@ -132,6 +133,9 @@ public final class Guard {
             try {
                 for (var m : net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk.class.getDeclaredMethods()) {
                     if (m.getName().endsWith("$halite$keepFirstSection")) return true;
+                }
+                for (var f : net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk.class.getDeclaredFields()) {
+                    if (f.getName().equals("SECTION") && f.getType() == java.lang.invoke.VarHandle.class) return true;
                 }
             } catch (Throwable t) { // then it counts as dangerous
             }

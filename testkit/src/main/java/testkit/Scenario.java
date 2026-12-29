@@ -77,12 +77,17 @@ public final class Scenario {
         MechanicsScenarios.also(t);
         ClientPlayerEntity p = mc.player;
         mc.options.difficulty = 0;
+        // -Dtestkit.built=true: every built section goes to the disk, not only to the last minute in memory
+        if (t == 5 && Boolean.getBoolean("testkit.built")) {
+            blackbox.core.Levels now = ((blackbox.core.Settings) recorder("settings")).levels;
+            LevelScenarios.levels(now.with(blackbox.core.Category.RENDER, blackbox.core.Level.DEBUG, blackbox.core.Level.DEBUG));
+        }
         if (t == 5) {
             platform(mc, 10);
             place(p, Y + 1);
             say("ready");
         }
-        if (t == 6 && !ViewerScenarios.NAMES.contains(NAME)) mc.world.setTime(6000); // once: scheduled block ticks wait for the clock
+        if (t == 6 && !ViewerScenarios.NAMES.contains(NAME)) mc.world.setTime(Integer.getInteger("testkit.time", 6000)); // once: scheduled block ticks wait for the clock
         switch (NAME) {
             case "boot" -> { // only starts and stops: tools/startups.py
                 if (t == Integer.getInteger("testkit.ticks", 20)) mc.scheduleStop();

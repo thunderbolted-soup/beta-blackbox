@@ -18,7 +18,9 @@ import static testkit.Scenario.*;
 
 /**
  * The thread guard: foreign (everything a thread must not do, one spot per ten ticks), own (the same from the game
- * thread), sections (blocks placed into the empty space that the light thread is lighting).
+ * thread), sections (blocks placed into the empty space that the light thread is lighting),
+ * sectionprice (what getOrCreateSection costs, for a section that is there and for one it has to make), sectionshot
+ * (the same race as sections stopped at the first stone that is gone, with a picture of the place).
  */
 final class ThreadScenarios {
     private ThreadScenarios() {
@@ -37,6 +39,11 @@ final class ThreadScenarios {
                 if (t == 420) mc.scheduleStop();
             }
             case "sections" -> sections(mc, t);
+            case "sectionshot" -> sectionShot(mc, t);
+            case "sectionprice" -> {
+                if (t == 200) sectionPrice(mc);
+                if (t == 201) mc.scheduleStop();
+            }
             case "price" -> {
                 if (t == 200) for (int round = 0; round < 5; round++) price(mc, round == 4);
                 if (t == 201) mc.scheduleStop();
@@ -108,6 +115,76 @@ final class ThreadScenarios {
             }
             if (tell) say("price " + name + " " + String.format(java.util.Locale.ROOT, "%.2f", spent / 5e6) + " ns");
         });
+    }
+
+    private static int shotSpot = -1, shotAt;
+    private static long holes;
+
+    /**
+     * The race of sections, stopped at the first stone that is gone. Eight stones are then put around its place, into
+     * the section that stayed, so that the hole can be seen, and a picture is taken. -Dtestkit.spot=I
+     * -Dtestkit.rounds=N takes it of section I after N rounds instead: the same place with the fix.
+     */
+    private static void sectionShot(Minecraft mc, int t) {
+        World world = mc.world;
+        if (t == 30) for (int i = 0; i < SIDE * SIDE; i++) world.setBlock(x(i), ROOF, z(i), Block.GLOWSTONE.id);
+        if (t > 60 && shotSpot < 0 && lightLeft(world) == 0) {
+            Integer asked = Integer.getInteger("testkit.spot");
+            for (int i = 0; raced && i < SIDE * SIDE; i++) if (world.getBlockId(x(i) + 3, ROOF + 4, z(i)) != Block.STONE.id) {
+                holes++;
+                if (asked == null && shotSpot < 0) shotSpot = i;
+            }
+            if (asked != null && rounds >= Integer.getInteger("testkit.rounds", 1)) shotSpot = asked;
+            if (shotSpot >= 0) {
+                shotAt = t;
+                for (int k = 0; k < 9; k++) if (k != 4) world.setBlock(x(shotSpot) + 2 + k % 3, ROOF + 4, z(shotSpot) - 1 + k / 3, Block.STONE.id);
+                say("sectionshot spot " + shotSpot + " after " + rounds + " rounds, stones gone so far " + holes);
+                return;
+            }
+            for (int i = 0; i < SIDE * SIDE; i++) emptySection(world.getChunk(x(i) >> 4, z(i) >> 4));
+            for (int i = 0; i < SIDE * SIDE; i++) world.queueLightUpdate(LightType.BLOCK, x(i), ROOF + 1, z(i), x(i), ROOF + 1, z(i));
+            world.doLightingUpdates();
+            pause(rounds++ % 20 * 50_000);
+            for (int i = 0; i < SIDE * SIDE; i++) world.setBlock(x(i) + 3, ROOF + 4, z(i), Block.STONE.id);
+            raced = true;
+        }
+        if (shotSpot >= 0) {
+            var p = mc.player;
+            mc.options.hideHud = true;
+            p.velocityX = p.velocityY = p.velocityZ = 0;
+            p.setPositionAndAnglesKeepPrevAngles(x(shotSpot) + 3.5, ROOF + 9, z(shotSpot) - 1.5, 0, 68);
+            if (t == shotAt + 60) say(net.minecraft.client.Screenshot.take(Minecraft.getRunDirectory(), mc.displayWidth, mc.displayHeight));
+            if (t == shotAt + 70) mc.scheduleStop();
+        } else if (t == Integer.getInteger("testkit.ticks", 4000)) {
+            say("sectionshot nothing gone in " + rounds + " rounds");
+            mc.scheduleStop();
+        }
+    }
+
+    /** Twenty measured rounds after five that only warm up; the middle one and both ends are told. */
+    private static void sectionPrice(Minecraft mc) {
+        var chunk = (net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk) mc.world.getChunk(0, 0);
+        int index = (ROOF + 1) >> 4;
+        double[] there = new double[20], made = new double[20];
+        for (int round = -5; round < 20; round++) {
+            chunk.getOrCreateSection(ROOF + 1, true);
+            long start = System.nanoTime();
+            for (int i = 0; i < 20_000_000; i++) sink += chunk.getOrCreateSection(ROOF + 1 + (i & 7), true).getYOffset();
+            double one = (System.nanoTime() - start) / 2e7;
+            start = System.nanoTime();
+            for (int i = 0; i < 20_000; i++) {
+                chunk.sections[index] = null;
+                sink += chunk.getOrCreateSection(ROOF + 1, true).getYOffset();
+            }
+            if (round < 0) continue;
+            there[round] = one;
+            made[round] = (System.nanoTime() - start) / 2e4;
+        }
+        for (var told : Map.of("there", there, "made", made).entrySet()) {
+            double[] v = told.getValue();
+            java.util.Arrays.sort(v);
+            say("sectionprice " + told.getKey() + String.format(java.util.Locale.ROOT, " %.2f [%.2f..%.2f] ns", (v[9] + v[10]) / 2, v[0], v[19]));
+        }
     }
 
     private static void pause(long nanos) {

@@ -13,6 +13,7 @@ python tools/testgame.py run ИМЯ [--scenario fall] [--seconds N] [--without h
   --seed N другой мир; --world ПРОГОН мир, который оставил прогон чистой игры; --testkit yes с нашими нарочными правками; --poke "at 90 push 0.000001 0 0" шаг, о котором запись молчит; --record no без записи;
   --pulse yes пишет pulse.tsv, состояние игры одним числом на тик; --loose yes не трогает случайность и время;
   --trace "World.<init>#1:200000" пишет draws.txt, кто брал числа у случайности мира: игры расходятся там, где спросил другой.
+  --trace "World.<init>#1:1305-1315:200000" то же только на этих тиках: весь прогон слишком велик.
 --set "unitweaks/bugfixes.yml:fenceBoundingBoxFix=false,..." меняет настройку мода в копии этого прогона. Нет такого файла или ключа: прогон не начнётся.
 --bare yes без сборки: только StationAPI, GlassConfigAPI и наши, с testkit.
 --beside yes вторая игра в папке прогона, пока первая жива: папку не трогает, журнал beside.log.

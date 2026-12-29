@@ -11,9 +11,16 @@ final class Draws extends Random {
     private static final int DEEP = 14;
     private final PrintWriter out;
     private int left;
+    /** Ticks of the world, both included: all of a long game is too much to write. */
+    private final long from, to;
 
-    Draws(int most) {
-        left = most;
+    /** 200000, the first so many; 1300-1315:200000, the first so many of those ticks. */
+    Draws(String most) {
+        int colon = most.indexOf(':');
+        String[] ticks = colon < 0 ? null : most.substring(0, colon).split("-");
+        from = ticks == null ? Long.MIN_VALUE : Long.parseLong(ticks[0]);
+        to = ticks == null ? Long.MAX_VALUE : Long.parseLong(ticks[1]);
+        left = Integer.parseInt(most.substring(colon + 1));
         try {
             out = new PrintWriter(Files.newBufferedWriter(Paths.get("draws.txt")));
         } catch (IOException e) {
@@ -29,8 +36,9 @@ final class Draws extends Random {
     @Override
     protected int next(int bits) {
         int value = super.next(bits);
-        if (out == null || left <= 0) return value;
-        StringBuilder s = new StringBuilder().append(Dice.ticks).append(' ').append(value);
+        long at = Drive.at();
+        if (out == null || left <= 0 || at < from || at > to) return value;
+        StringBuilder s = new StringBuilder().append(at).append(' ').append(value);
         int kept = 0;
         for (StackTraceElement f : new Throwable().getStackTrace()) {
             if (f.getClassName().startsWith("java.") || f.getClassName().startsWith("blackbox.")) continue;

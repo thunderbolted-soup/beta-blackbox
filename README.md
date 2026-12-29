@@ -68,13 +68,13 @@ Press **Recordings** in the title menu or in the pause menu. Pick one and watch 
 
 ## Installing
 
-Download `blackbox-0.1.0.jar` from the Releases page of this repository, or build it (see below).
+Download `blackbox-0.1.1.jar` from the Releases page of this repository, or build it (see below).
 
 You need:
 
 - Java 21
 - Fabric Loader 0.19.5 or newer, set up for Beta 1.7.3 (Babric)
-- [StationAPI](https://github.com/ModificationStation/StationAPI), tested with 2.0.0-alpha.6.4
+- StationAPI 2.0.0-alpha.6.4, one of two builds. I recommend [my unofficial fork](https://github.com/thunderbolted-soup/StationAPI/releases): it is the same version with one fix. In the original a block you have just placed can vanish for good when another thread works on the same piece of the world, seen with Shineko. The [original](https://github.com/ModificationStation/StationAPI) works with this mod too, and most of the long tests were made with it; with the fork I ran falling, walking, movement, watching a recording and four minutes of scripted play
 - GlassConfigAPI 3.2.5 or newer
 - Glass Networking (tested with 1.0.7): GlassConfigAPI does not ask for it, but without it the game crashes when a world is opened
 - Mod Menu, if you want to open the settings from the mod list
@@ -120,7 +120,7 @@ Moments take 2 GB at most (you can change that), then the oldest ones are delete
 
 `bbx` is a separate command line program. It is not part of the mod.
 
-Ready to run: take `bbx-0.1.0-windows-x64.zip` from the Releases page, unpack it anywhere and run `bin\bbx.bat`. It needs Java 21 (`JAVA_HOME`, or `java` on the `PATH`). The DuckDB library (MIT) is inside, nothing is downloaded. The ready archive is for Windows on x64; on other systems build from source, the build takes the DuckDB library of your machine (not tried).
+Ready to run: take `bbx-0.1.1-windows-x64.zip` from the Releases page, unpack it anywhere and run `bin\bbx.bat`. It needs Java 21 (`JAVA_HOME`, or `java` on the `PATH`). The DuckDB library (MIT) is inside, nothing is downloaded. The ready archive is for Windows on x64; on other systems build from source, the build takes the DuckDB library of your machine (not tried).
 
 ```
 bbx list                                    all recordings

@@ -7,7 +7,7 @@ import java.lang.reflect.Method;
 /** What the scenario needs of the game, under the names of biny. The plain game and the modded one both have it. */
 final class Reach {
     final Field mcWorld, mcPlayer, mcScreen, mcInteraction, mcOptions, ticksThisFrame, partialTick;
-    final Method startGame, setScreen, scheduleStop;
+    final Method startGame, setScreen, scheduleStop, setWorld;
     final Class<?> titleScreen, playerType, livingType;
     final Constructor<?> newInteraction, newStack;
     final Field fps, view, difficulty;
@@ -15,7 +15,7 @@ final class Reach {
     final Field nextId, id, x, y, z, vx, vy, vz, yaw, pitch, yawBefore, pitchBefore, fall, fire, air, onGround, dead, health, inventory, slots;
     final Method markDead, setPosition, setAngles, create, spawn;
     final Field entities, random, monsters, animals, chunkSource, chunks, chunkX, chunkZ;
-    final Method setTime, getTime, setBlock, blockId, blockMeta;
+    final Method setTime, getTime, setBlock, blockId, blockMeta, saveWorld;
 
     Reach(Names n) throws ReflectiveOperationException {
         mcWorld = n.field("Minecraft", "world");
@@ -28,6 +28,7 @@ final class Reach {
         startGame = n.call("Minecraft", "startGame", "String", "String", "long");
         setScreen = n.call("Minecraft", "setScreen", "Screen");
         scheduleStop = n.call("Minecraft", "scheduleStop");
+        setWorld = n.call("Minecraft", "setWorld", "World");
         titleScreen = n.type("TitleScreen");
         playerType = n.type("PlayerEntity");
         livingType = n.type("LivingEntity");
@@ -73,6 +74,7 @@ final class Reach {
         setTime = n.call("World", "setTime", "long");
         getTime = n.call("World", "getTime");
         setBlock = n.call("World", "setBlock", "int", "int", "int", "int", "int");
+        saveWorld = n.call("World", "saveWithLoadingDisplay", "boolean", "LoadingDisplay");
         chunks = n.field("ChunkCache", "chunks");
         chunkX = n.field("Chunk", "x");
         chunkZ = n.field("Chunk", "z");
